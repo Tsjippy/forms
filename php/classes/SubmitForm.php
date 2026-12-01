@@ -430,12 +430,12 @@ class SubmitForm extends SaveFormSettings
                 $headers[]    = "Reply-To: $from";
             }
 
-            $files        = [];
-            if (!empty($email->files) && is_string($email->files)) {
-                $files        = $this->processPlaceholders($email->files, $replaceValues);
+            $attachments        = [];
+            if (!empty($email->attachments) && is_string($email->attachments)) {
+                $attachments        = $this->processPlaceholders($email->attachments, $replaceValues);
 
-                if (is_string($files)) {
-                    $files        = explode(',', trim($files));
+                if (is_string($attachments)) {
+                    $attachments        = explode(',', trim($attachments));
                 }
             }
 
@@ -445,7 +445,7 @@ class SubmitForm extends SaveFormSettings
             add_filter('wp_mail', [$this, 'addFormData'], 1);
 
             //Send the mail
-            $result = wp_mail($to, $subject, $message, $headers, $files);
+            $result = wp_mail($to, $subject, $message, $headers, $attachments);
 
             remove_filter('wp_mail', [$this, 'addFormData'], 1);
 
@@ -456,7 +456,7 @@ class SubmitForm extends SaveFormSettings
                     $subject,
                     $message,
                     $headers,
-                    $files
+                    $attachments
                 ]);
             }
 
@@ -486,7 +486,7 @@ class SubmitForm extends SaveFormSettings
         $fileUploader = new TSJIPPY\FILEUPLOAD\FileUploader( userId: $this->userId );
 
         /**
-         * Loop pver all file/image inputs
+         * Loop over all file/image inputs
          */
         foreach($_FILES as $inputName => $fileData){
             $fileNames  = [];
@@ -508,7 +508,7 @@ class SubmitForm extends SaveFormSettings
 
             // Store potentially updated file names in the submission
             foreach($fileUploader->filesArr as $key => $data){
-                $formResults[$inputName][$key] = $data['fileName'];
+                $formResults[$inputName][$key] = $data['path'];
             }
         }
         

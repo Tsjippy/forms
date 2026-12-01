@@ -699,7 +699,7 @@ class Forms
                     $this->formData->$key   = $attribute;
                 }
 
-                if(empty($this->formData->slug)){
+                if(empty($this->formData->slug) && !empty($this->formData->name)){
                     $this->formData->slug = strtolower(str_replace(' ', '-', trim($this->formData->name)));
                 }
 
