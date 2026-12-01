@@ -6,6 +6,7 @@
 ### Changed
 
 ### Fixed
+- form e-mail attachments
 
 ### Updated
 
