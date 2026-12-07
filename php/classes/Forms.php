@@ -715,7 +715,7 @@ class Forms
     /**
      * Parses a formbuilder block to html
      * 
-     * @param   array   $block
+     * @param   bool   $echo   Whether to echo the html or return it. Default true
      * 
      * @return string   The html
      */
