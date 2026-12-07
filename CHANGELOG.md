@@ -6,9 +6,14 @@
 ### Changed
 
 ### Fixed
-- form e-mail attachments
 
 ### Updated
+
+## [12.3.7] - 2026-12-07
+
+
+### Fixed
+- form e-mail attachments
 
 ## [12.3.6] - 2026-11-27
 
