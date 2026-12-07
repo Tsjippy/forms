@@ -7,6 +7,7 @@
 
 ### Fixed
 - multi-initialization
+- muilti input
 
 ### Updated
 
