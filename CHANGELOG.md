@@ -6,6 +6,7 @@
 ### Changed
 
 ### Fixed
+- multi-initialization
 
 ### Updated
 
