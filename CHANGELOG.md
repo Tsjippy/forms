@@ -6,10 +6,15 @@
 ### Changed
 
 ### Fixed
-- multi-initialization
-- muilti input
 
 ### Updated
+
+## [12.3.8] - 2026-12-07
+
+
+### Fixed
+- multi-initialization
+- muilti input
 
 ## [12.3.7] - 2026-12-07
 
