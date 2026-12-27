@@ -14,6 +14,7 @@ class ComposerStaticInit896dc0e7fce7de18ffac60bd213e2e84
         'P' => 
         array (
             'Psr\\SimpleCache\\' => 16,
+            'PhpOffice\\WMF\\' => 14,
             'PhpOffice\\PhpSpreadsheet\\' => 25,
         ),
         'M' => 
@@ -39,6 +40,10 @@ class ComposerStaticInit896dc0e7fce7de18ffac60bd213e2e84
         'Psr\\SimpleCache\\' => 
         array (
             0 => __DIR__ . '/..' . '/psr/simple-cache/src',
+        ),
+        'PhpOffice\\WMF\\' => 
+        array (
+            0 => __DIR__ . '/..' . '/phpoffice/wmf/src/WMF',
         ),
         'PhpOffice\\PhpSpreadsheet\\' => 
         array (
