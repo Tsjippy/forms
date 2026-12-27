@@ -18,6 +18,37 @@ import UserMetaRequiredControls from '../../shared/AddRequiredOptions';
 export default function Edit({ attributes, setAttributes, clientId }) {
 	const blockProps = useBlockProps();
 
+	const parentFormName = useSelect(
+		(select) => {
+			const editor = select('core/block-editor');
+
+			const parentId = editor.getBlockParentsByBlockName(
+				clientId,
+				'tsjippy-forms/formbuilder'
+			)?.[0];
+
+			return parentId
+				? editor.getBlockAttributes(parentId)?.name || ''
+				: '';
+		},
+		[clientId]
+	);
+
+	useEffect(() => {
+		if (!parentFormName) return;
+
+		const safeName = parentFormName
+			.trim()
+			.toLowerCase()
+			.replace(/[^a-zA-Z0-9_-]/g, '_');
+
+		const targetDir = `private/form_uploads/${safeName}`;
+
+		if (attributes.targetDir !== targetDir) {
+			setAttributes({ targetDir });
+		}
+	}, [parentFormName, attributes.targetDir, setAttributes]);
+
 	/**
 	 * Set a debounce for the id input so it disappears when we stop typing, not straight after the first character
 	 */
