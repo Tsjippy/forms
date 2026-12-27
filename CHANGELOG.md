@@ -6,9 +6,14 @@
 ### Changed
 
 ### Fixed
-- change previous uoloaded files
 
 ### Updated
+
+## [12.3.9] - 2026-12-27
+
+
+### Fixed
+- change previous uoloaded files
 
 ## [12.3.8] - 2026-12-07
 
