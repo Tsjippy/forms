@@ -2436,6 +2436,13 @@ class DisplayFormResults extends SubmitForm
         wp_enqueue_script_module('@tsjippy/table_script');
         wp_enqueue_script_module('@tsjippy/forms_table_script');
 
+        /**
+         * Load the fileupload script if there is a file block in the form, this is needed for the edit functionality
+         */
+        if($this->getBlockByType("file") != false){
+            wp_enqueue_script_module('@tsjippy/fileupload_script');
+        }
+
         $formTableWrapper   = addElement('div', '', ['class' => 'form table-wrapper']);
         $tableHead          = addElement('div', $formTableWrapper, ['class' => 'form table-head']);
         addElement('h2', $tableHead, ['class' => "table-title"], $this->tableSettings->title ?? '');

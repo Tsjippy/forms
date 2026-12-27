@@ -452,12 +452,12 @@ async function getPage(target, action, page=-1) {
 function prepareInputs(target) {
   target.querySelectorAll("input, select, textarea").forEach(el => el.classList.remove('hidden'));
 
-  // attach upload listenerss
+  // attach upload listeners
   target
     .querySelectorAll(".file-upload-wrap")
     .forEach((el) => el.addEventListener("uploadfinished", uploadFinished));
 
-  // Attache niceselects
+  // Attach niceselects
   target.querySelectorAll("select").forEach((el) => {
     if (el._niceSelect == undefined) {
       attachNiceSelect(el);
@@ -520,12 +520,12 @@ async function processFormsTableInput(target) {
     return;
   }
 
-  let table = target.closest("table");
-  let cell = target.closest("td");
-  let data = cell.dataset;
-  let submissionId = target.closest("tr").dataset.submissionId;
-  let value = getFieldValue(target, cell, false);
-  let shortcodeId = "";
+  let table         = target.closest("table");
+  let cell          = target.closest("td");
+  let data          = cell.dataset;
+  let submissionId  = target.closest("tr").dataset.submissionId;
+  let value         = getFieldValue(target, cell, false);
+  let shortcodeId   = "";
 
   if (target.closest("[data-shortcode-id]") != null) {
     shortcodeId = target.closest("[data-shortcode-id]").dataset.shortcodeId;

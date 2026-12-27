@@ -79,10 +79,8 @@ class SubmitForm extends SaveFormSettings
             if($string == 'X'){
                 return $string;
             }
-            
-            //$path   = $this->uploadDir().'/'.$string;
-            $path = '';
 
+            $path = TSJIPPY\urlToPath($string);
             if(!file_exists($path)){
                 return $string;
             }
@@ -94,7 +92,7 @@ class SubmitForm extends SaveFormSettings
             $html   = '';
 
             if(!$type){
-                $name   = explode($submission->id.'_', $string)[1];
+                $name   = explode($submission->id.'_', $string)[1] ?? basename($string);
                 $output = "<a href='$url' target='_blank'>$name</a>";
             }else{
                 list($mainType, $subType) = explode('/', $type);
@@ -122,8 +120,8 @@ class SubmitForm extends SaveFormSettings
                     <?php
                     $html = ob_get_clean();
                 }else{
-                    $name   = explode($submission->id.'_', $string)[1];
-                    $output = "<a href='$url' target='_blank'>$name</a>";
+                    $name   = explode($submission->id.'_', $string)[1] ?? basename($string);
+                    $html   = "<a href='$url' target='_blank'>$name</a>";
                 }
 
                 /**
@@ -133,7 +131,6 @@ class SubmitForm extends SaveFormSettings
                     ob_start();
                     ?>
                     <div class='file-preview-wrapper'>
-                        // phpcs:ignore
                         <?php echo $html;?>
                         <div class='file-preview'>
                             <?php

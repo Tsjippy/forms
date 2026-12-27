@@ -439,7 +439,7 @@ function getInputHtml()
     $requestData        = TSJIPPY\sanitize($_POST);
     $formTable          = new DisplayFormResults();
 
-    $formTable->parseSubmissions('', $requestData['submission-id']);
+    $formTable->parseSubmissions(null, $requestData['submission-id']);
 
     $userId             = $formTable->submission->user_id;
 
@@ -470,6 +470,14 @@ function getInputHtml()
         $listBlock  = $formTable->getBlockById($listBlockId);
         $html      .= render_block($listBlock);
     }
+
+    /**
+     * Addextra html filter
+     * @param string $html The html of the input block
+     * @param object $block The block object
+     * @param object $object $formTable The form table object
+     */
+    $html = apply_filters('tsjippy_forms_get_input_html', $html, $block, $formTable);
 
     return $html;
 }
@@ -517,7 +525,7 @@ function editValue()
      * get transformed value
      */
     $block       = $formTable->getBlockById($blockId);
-    $submissions = $formTable->getSubmissions('', $formTable->submissionId);
+    $submissions = $formTable->getSubmissions(null, $formTable->submissionId);
     $transValue  = $formTable->transformInputData($newValue, $block, $submissions[0]);
 
     //send message back to js
