@@ -4,6 +4,7 @@
 ### Added
 
 ### Changed
+- prefil targetdir for file inputs
 
 ### Fixed
 
