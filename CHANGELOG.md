@@ -6,6 +6,7 @@
 ### Changed
 
 ### Fixed
+- do not lowercase form ediits
 
 ### Updated
 
