@@ -4,11 +4,16 @@
 ### Added
 
 ### Changed
-- prefil targetdir for file inputs
 
 ### Fixed
 
 ### Updated
+
+## [12.4.0] - 2026-12-28
+
+
+### Changed
+- prefil targetdir for file inputs
 
 ## [12.3.9] - 2026-12-27
 
