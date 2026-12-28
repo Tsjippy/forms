@@ -524,7 +524,7 @@ async function processFormsTableInput(target) {
   let cell          = target.closest("td");
   let data          = cell.dataset;
   let submissionId  = target.closest("tr").dataset.submissionId;
-  let value         = getFieldValue(target, cell, false);
+  let value         = getFieldValue(target, cell, false, null, false);
   let shortcodeId   = "";
 
   if (target.closest("[data-shortcode-id]") != null) {
@@ -532,7 +532,7 @@ async function processFormsTableInput(target) {
   }
 
   //Only update when needed
-  if (value != data.oldText) {
+  if (value.toLowerCase() != data.oldText.toLowerCase()) {
     // hide the submit button
     cell
       .querySelectorAll(`button.save`)
@@ -564,10 +564,6 @@ async function processFormsTableInput(target) {
 
     if (response) {
       let newValue = response["new-value"];
-
-      if (typeof newValue == "string") {
-        newValue.replace("_", " ");
-      }
 
       //Replace the input element with its value
       if (newValue == "") {
