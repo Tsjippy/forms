@@ -6,9 +6,14 @@
 ### Changed
 
 ### Fixed
-- do not lowercase form ediits
 
 ### Updated
+
+## [12.4.4] - 2026-12-28
+
+
+### Fixed
+- do not lowercase form ediits
 
 ## [12.4.2] - 2026-12-28
 
