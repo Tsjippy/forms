@@ -9,8 +9,8 @@ use TSJIPPY;
  * Description:          Versatile form builder
  * Version:              12.4.5
  * Author:               Ewald Harmsen
- * AuthorURI:            harmseninnigeria.nl
- * Requires at least:    6.3
+ * AuthorURI:            harmsenopmissie.nl
+ * Requires at least:    7.0
  * Requires PHP:         8.3
  * Plugin URI:           https://github.com/Tsjippy/forms/
  * Tested:               7.2
