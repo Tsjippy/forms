@@ -71,7 +71,7 @@ function createDefaultPages($returnKey=''){
     $settings    = SETTINGS;
 
     // Create frontend posting page
-    if(!isset($settings['forms-page'])){
+    if(!isset($settings['forms-page']) || !get_post($settings['forms-page'])){
         $settings['forms-page']    = TSJIPPY\ADMIN\createDefaultPage('Form selector', '<!-- wp:tsjippy-forms/form-selector /-->');
     }
 
