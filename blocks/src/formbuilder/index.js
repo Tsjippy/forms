@@ -34,14 +34,21 @@ import './filters/addFineGrainRequiredToggles.js';
  *
  * @see https://developer.wordpress.org/block-editor/reference-guides/block-api/block-registration/
  */
-registerBlockType( metadata.name, {
-	/**
-	 * @see ./edit.js
-	 */
-	edit: Edit,
 
-	/**
-	 * @see ./save.js
-	 */
+
+const TEMPLATE = [
+	[
+		'tsjippy-forms/input',
+		{
+			name: 'user-id',
+			type: 'hidden',
+			dynamicValue: 'user_id',
+		},
+	],
+];
+
+registerBlockType( metadata.name, {
+	template: TEMPLATE,
+	edit: Edit,
 	save,
 } );

@@ -28,17 +28,6 @@ import { ConditionsOverview } from './components/ConditionsOverview.js';
 import { EmailSettings } from './emails/EmailSettings.js';
 import { FormReminderPanel } from './form-reminders/FormReminderPanel.js';
 
-const TEMPLATE = [
-    [
-        'tsjippy-forms/input',
-        {
-            name: 'user-id',
-			type: 'hidden',
-            dynamicValue: 'user_id',
-        },
-    ],
-];
-
 /**
  * Gutenberg block edit component.
  * This is the editor-side UI for the form block.
@@ -437,10 +426,7 @@ export default function Edit({ attributes, setAttributes, clientId }) {
 									</PanelBody>
 								:
 								<>
-									<InnerBlocks
-										template={TEMPLATE}
-										renderAppender={false}
-									/>
+									<InnerBlocks renderAppender={false} />
 
 									<FormSubmitter
 										attributes={attributes}

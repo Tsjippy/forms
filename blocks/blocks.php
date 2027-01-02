@@ -13,8 +13,8 @@ add_action('init', __NAMESPACE__ . '\initBlocks');
 function initBlocks()
 {
     // Register all js blocks
-    $manifestPath = __DIR__ . '/build/blocks-manifest.php';
-    $buildPath = __DIR__ . '/build';
+    $manifestPath   = __DIR__ . '/build/blocks-manifest.php';
+    $buildPath      = __DIR__ . '/build';
 
     wp_register_block_types_from_metadata_collection( $buildPath, $manifestPath );
     
