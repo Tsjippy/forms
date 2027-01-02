@@ -7,7 +7,7 @@ use TSJIPPY;
 /**
  * Plugin Name:          Tsjippy Forms
  * Description:          Versatile form builder
- * Version:              12.5.1
+ * Version:              12.5.2
  * Author:               Ewald Harmsen
  * AuthorURI:            harmsenopmissie.nl
  * Requires at least:    7.0

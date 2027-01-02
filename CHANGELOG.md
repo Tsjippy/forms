@@ -4,12 +4,19 @@
 ### Added
 
 ### Changed
+
+### Fixed
+
+### Updated
+
+## [12.5.2] - 2027-01-02
+
+
+### Changed
 - recreate default page when missing
 
 ### Fixed
 - moved template def to index.js
-
-### Updated
 
 ## [12.4.9] - 2026-12-31
 
