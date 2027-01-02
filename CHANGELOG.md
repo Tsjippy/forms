@@ -7,6 +7,7 @@
 - recreate default page when missing
 
 ### Fixed
+- moved template def to index.js
 
 ### Updated
 
